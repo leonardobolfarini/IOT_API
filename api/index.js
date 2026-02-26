@@ -13,12 +13,12 @@ app.post("/", (req, res) => {
   const { detected } = req.body;
 
   if (detected == false) {
-    res.send("error");
+    res.send("Nada detectado");
   }
 
-  res.send("ok");
+  res.send("Gabloco chupou um pau");
 });
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+  console.log(`App running`);
 });
