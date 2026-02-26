@@ -16,7 +16,7 @@ app.post("/", (req, res) => {
     res.send("Nada detectado");
   }
 
-  res.send("Gabloco chupou um pau");
+  res.send("Carro detectado");
 });
 
 app.listen(port, () => {
