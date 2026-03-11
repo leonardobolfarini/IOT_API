@@ -82,6 +82,24 @@ const swaggerDocument = {
           },
         },
       },
+      get: {
+        summary: "Get data from database",
+        responses: {
+          200: {
+            description: "Get data",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    message: { type: "string" },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
     },
   },
 };
@@ -91,6 +109,14 @@ app.use("/api-docs", serve, setup(swaggerDocument));
 app.get("/", (req, res) => {
   res.json({ message: "API is running" });
 });
+
+app.get("/data", async (req, res) => {
+  const db = await DbConnection()
+
+  const data = await db.query("SELECT * FROM sensor_detections;")
+
+  res.json(data.rows)
+})
 
 app.post("/data", async (req, res) => {
   const db = await DbConnection();
